@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Lurkz Toy Drive</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #0b0b0b 20%, #111 100%);
+    overflow: hidden;
+    color: #fff;
+  }
+
+  /* Snow animation */
+  @keyframes snow {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 500px 1000px, 100px 500px; }
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://i.imgur.com/u4XxWbR.png'), url('https://i.imgur.com/u4XxWbR.png');
+    background-size: 500px 500px;
+    animation: snow 20s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* Title gradient shimmer */
+  .title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(270deg, #ff2b2b, #1aff1a, #ff2b2b);
+    background-size: 600% 600%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 5s ease infinite;
+    margin-top: 40px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+    gap: 20px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px 40px;
+    text-align: center;
+    min-width: 200px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .card p {
+    margin: 8px 0 0;
+    color: #ddd;
+  }
+</style>
+</head>
+<body>
+  <h1 class="title">🎄 City Lurkz Toy Drive 🎁</h1>
+  <div class="cards">
+    <div class="card"><h2 id="toysGiven">0</h2><p>Toys Given</p></div>
+    <div class="card"><h2 id="familiesHelped">0</h2><p>Families Helped</p></div>
+    <div class="card"><h2 id="peopleInNeed">0</h2><p>People in Need</p></div>
+  </div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyNMHXnxAmCSR7i3f0ZNXhZio2y69f6CDwP04h-b7dh_c63IYH6corLG9eE35GlnXhtcA/exec"; // from Apps Script
+
+async function updateStats() {
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+
+    document.getElementById("toysGiven").textContent = data.toysGiven;
+    document.getElementById("familiesHelped").textContent = data.familiesHelped;
+    document.getElementById("peopleInNeed").textContent = data.peopleInNeed;
+  } catch (e) {
+    console.error("Failed to fetch stats", e);
+  }
+}
+
+// Initial + every 60 s
+updateStats();
+setInterval(updateStats, 60000);
+</script>
+</body>
+</html>
